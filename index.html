@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PartyJanna — Вечеринка на ТВ и телефонах</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <span class="brand"><span class="brand-dot"></span><span>PARTYJANNA</span></span>
+        <div class="topbar-actions">
+          <a class="pill accent" href="https://github.com/BannyHedgehog/PartyJanna" target="_blank" rel="noopener">GitHub Pages</a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1>Вечеринка для компании: ТВ / ПК + 4–8 телефонов</h1>
+        <p>
+          Подключайтесь к запущенному хост-серверу по локальной сети Wi-Fi или через туннель,
+          выбирайте игровые паки и создавайте свои с помощью встроенного Pack SDK.
+        </p>
+      </section>
+
+      <section class="card" style="margin-bottom:22px;">
+        <h2 class="card-title">🔗 Подключиться к запущенному серверу комнаты</h2>
+        <p class="muted" style="margin-top:0;">
+          Укажите адрес ПК-хоста (например <code>http://192.168.1.50:3000</code> или URL туннеля) и 4-значный код комнаты.
+        </p>
+        <form id="launcher-form" style="display:grid;grid-template-columns:1.3fr 0.7fr auto;gap:10px;align-items:end;">
+          <div class="field" style="margin:0;">
+            <label for="host-url">Адрес сервера хоста</label>
+            <input id="host-url" type="url" placeholder="http://192.168.1.50:3000" required />
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="room-code">Код комнаты</label>
+            <input id="room-code" type="text" maxlength="4" placeholder="ABCD" style="text-transform:uppercase;" />
+          </div>
+          <button class="btn primary-pink" type="submit">Перейти →</button>
+        </form>
+      </section>
+
+      
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2 class="card-title" style="margin:0;">📦 Пак 1: Классика вечеринки</h2>
+            <span class="pill accent">v1.0.0</span>
+          </div>
+          <p class="muted" style="margin-top:0;">Четыре хитовых пати-игры по мотивам золотой классики Jackbox — юмор, блеф, рисунки и блиц-викторина</p>
+          <div class="games-grid">
+          <div class="game-card" style="cursor:default;">
+            <div class="game-card-top">
+              <span class="game-icon">💬</span>
+              <span class="pill">3–8 игр.</span>
+            </div>
+            <div style="font-weight:800;font-size:18px;">Острослов</div>
+            <div class="muted" style="font-size:13px;line-height:1.35;">Битва смешных ответов без правильного варианта</div>
+            <div class="game-meta">⏱ 10–15 мин • заданий: 60</div>
+          </div>
+          <div class="game-card" style="cursor:default;">
+            <div class="game-card-top">
+              <span class="game-icon">🕵️</span>
+              <span class="pill">2–8 игр.</span>
+            </div>
+            <div style="font-weight:800;font-size:18px;">Блеф-факт</div>
+            <div class="muted" style="font-size:13px;line-height:1.35;">Придумай ложь, в которую поверят все</div>
+            <div class="game-meta">⏱ 10–15 мин • заданий: 30</div>
+          </div>
+          <div class="game-card" style="cursor:default;">
+            <div class="game-card-top">
+              <span class="game-icon">🎨</span>
+              <span class="pill">3–8 игр.</span>
+            </div>
+            <div style="font-weight:800;font-size:18px;">Рисовач</div>
+            <div class="muted" style="font-size:13px;line-height:1.35;">Нарисуй нелепую фразу пальцем и угадай чужую</div>
+            <div class="game-meta">⏱ 12–18 мин • заданий: 36</div>
+          </div>
+          <div class="game-card" style="cursor:default;">
+            <div class="game-card-top">
+              <span class="game-icon">⚡</span>
+              <span class="pill">2–8 игр.</span>
+            </div>
+            <div style="font-weight:800;font-size:18px;">Блиц-квиз</div>
+            <div class="muted" style="font-size:13px;line-height:1.35;">Скоростная викторина с неожиданными фактами</div>
+            <div class="game-meta">⏱ 6–8 мин • заданий: 30</div>
+          </div></div>
+        </div>
+
+      <section class="card">
+        <h2 class="card-title">🛠 Быстрый запуск хоста на своём ПК</h2>
+        <pre class="join-url-box" style="text-align:left;overflow:auto;">npm.cmd install
+npm.cmd start
+# Создать свой пак:
+npm.cmd run pack:create my-pack "Мой пак"</pre>
+      </section>
+    </main>
+    <script>
+      document.getElementById('launcher-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var base = document.getElementById('host-url').value.trim().replace(/\/+$/, '');
+        var code = document.getElementById('room-code').value.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+        if (!/^https?:\/\//i.test(base)) return;
+        window.location.href = code ? base + '/?room=' + encodeURIComponent(code) : base + '/';
+      });
+    </script>
+  </body>
+</html>
